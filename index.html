@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tresha Bhalavat — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Tresha Bhalavat — Full-Stack MERN Developer from Ahmedabad, Gujarat. Skilled in React.js, Node.js, Express.js, MongoDB, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- html2pdf for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <span class="nav-logo">TB.</span>
+      <ul class="nav-links">
+        <li><a href="#about" id="nav-about">About</a></li>
+        <li><a href="#skills" id="nav-skills">Skills</a></li>
+        <li><a href="#experience" id="nav-experience">Experience</a></li>
+        <li><a href="#projects" id="nav-projects">Projects</a></li>
+        <li><a href="#contact" id="nav-contact">Contact</a></li>
+      </ul>
+      <a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf" class="btn-resume-nav" id="navResumeBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Resume
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+      <li>
+        <a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf" class="mobile-resume-btn" id="mobileResumeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-photo-wrap">
+        <img src="profile.jpg" alt="Tresha Bhalavat" class="hero-photo" id="heroPhoto" />
+        <div class="hero-photo-ring"></div>
+      </div>
+      <div class="hero-text">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-name">Tresha Bhalavat</h1>
+        <p class="hero-title">Full‑Stack <em>MERN</em> Developer</p>
+        <p class="hero-location">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ahmedabad, Gujarat, India
+        </p>
+        <p class="hero-summary">
+          Building responsive web applications, REST APIs, and MongoDB-backed systems with a focus on clean architecture and real-world impact.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary" id="viewWorkBtn">View Work</a>
+          <a href="#contact" class="btn-outline" id="contactBtn">Get In Touch</a>
+          <a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf" class="btn-resume" id="downloadResumeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Resume
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="mailto:treshabhalavat2006@gmail.com" id="emailLink" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </a>
+          <a href="tel:+919484970530" id="phoneLink" aria-label="Phone" title="Phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.93 2 2 0 0 1 3.6 2.73h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/tresha-bhalavat" id="linkedinLink" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-label">01 — About</div>
+      <h2 class="section-title">Who I Am</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a passionate Full-Stack MERN Developer currently pursuing my <strong>B.Tech in Computer Engineering</strong> at Pandit Deendayal Energy University (CGPA: 9.18/10).</p>
+          <p>I thrive on building end-to-end solutions — from crafting beautiful, responsive interfaces to architecting robust server-side systems. I'm particularly drawn to projects that blend automation, AI, and real-world utility.</p>
+          <p>Beyond code, I'm actively involved in hackathons, open-source contributions, and cybersecurity initiatives that push the boundaries of what's possible.</p>
+        </div>
+        <div class="about-education">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <div class="edu-dot"></div>
+            <div>
+              <p class="edu-school">Pandit Deendayal Energy University</p>
+              <p class="edu-degree">B.Tech — Computer Engineering</p>
+              <p class="edu-meta">July 2024 – Present · Gandhinagar, Gujarat · CGPA: 9.18/10</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-dot"></div>
+            <div>
+              <p class="edu-school">Gujarat Technological University</p>
+              <p class="edu-degree">Diploma — Computer Engineering</p>
+              <p class="edu-meta">Sept 2021 – June 2024 · Ahmedabad, Gujarat · CGPA: 9.72/10</p>
+            </div>
+          </div>
+          <div class="achievements-mini">
+            <h3>Achievements</h3>
+            <ul>
+              <li>Publicity Committee Member — Symmetry, PDEU</li>
+              <li>Cybersecurity Committee Member — ACM PDEU Student Chapter</li>
+              <li>Participated in Adobe India, EY Techathon & Google Hackathons</li>
+              <li>Solved 150+ Data Structures & Algorithms problems on LeetCode</li>
+              <li>Completed Full-Stack Web Dev Bootcamp — Udemy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-label">02 — Skills</div>
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="skills-grid">
+
+        <div class="skill-card" id="skill-languages">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h4>Languages</h4>
+          <div class="skill-tags">
+            <span>JavaScript</span><span>Python</span><span>Java</span><span>C++</span><span>SQL</span><span>PHP</span>
+          </div>
+        </div>
+
+        <div class="skill-card" id="skill-frontend">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h4>Frontend</h4>
+          <div class="skill-tags">
+            <span>React.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Responsive UI</span>
+          </div>
+        </div>
+
+        <div class="skill-card" id="skill-backend">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h4>Backend</h4>
+          <div class="skill-tags">
+            <span>Node.js</span><span>Express.js</span><span>FastAPI</span><span>REST APIs</span><span>MVC</span><span>JWT Auth</span>
+          </div>
+        </div>
+
+        <div class="skill-card" id="skill-databases">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+          </div>
+          <h4>Databases</h4>
+          <div class="skill-tags">
+            <span>MongoDB</span><span>MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card" id="skill-integrations">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h4>APIs & Tools</h4>
+          <div class="skill-tags">
+            <span>OAuth 2.0</span><span>Gmail API</span><span>Firebase</span><span>Socket.IO</span><span>Chart.js</span><span>Git</span><span>GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-card" id="skill-security">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Security & AI/ML</h4>
+          <div class="skill-tags">
+            <span>Scikit-learn</span><span>TensorFlow.js</span><span>BeautifulSoup4</span><span>Regex</span><span>Payload Injection</span><span>Heuristic Analysis</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-label">03 — Experience</div>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item" id="exp-universal">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3>Web Developer Intern</h3>
+                <p class="timeline-company">Universal Technolabs</p>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">July 2023 – Aug 2023</span>
+                <span class="timeline-location">Ahmedabad, Gujarat</span>
+              </div>
+            </div>
+            <ul class="timeline-points">
+              <li>Developed a responsive tours and travels platform using PHP, MySQL, HTML5, CSS, and JavaScript with an admin panel for managing platform data.</li>
+              <li>Integrated payment gateway and Google Maps API to support secure transactions and interactive location-based features.</li>
+              <li>Improved user interface structure and database-driven workflows for smoother navigation and better usability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item" id="exp-royal">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3>Python Developer Intern</h3>
+                <p class="timeline-company">Royal Technosoft</p>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-date">Sept 2022</span>
+                <span class="timeline-location">Gujarat</span>
+              </div>
+            </div>
+            <ul class="timeline-points">
+              <li>Built Python automation scripts for data extraction, processing, and API-based workflows.</li>
+              <li>Debugged and optimized scripts to improve reliability, maintainability, and execution performance.</li>
+              <li>Gained practical exposure to structured development, problem-solving, and automation-based project tasks.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-label">04 — Projects</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card" id="project-nexus">
+          <div class="project-badge">AI / Full-Stack</div>
+          <div class="project-number">01</div>
+          <h3>Nexus — AI Agent Platform</h3>
+          <p class="project-desc">An intelligent agent platform for automating task handling and email-based interactions. Built a FastAPI microservice with intent classification using TF-IDF and Logistic Regression for real-time request handling. Integrated Gmail API with OAuth 2.0 and real-time communication via Socket.IO.</p>
+          <div class="project-highlights">
+            <span>Intent Classification</span>
+            <span>Gmail OAuth 2.0</span>
+            <span>Socket.IO Real-time</span>
+          </div>
+          <div class="project-tech">
+            <span>Python</span><span>Scikit-learn</span><span>FastAPI</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>React</span><span>Socket.IO</span><span>Gmail API</span>
+          </div>
+        </div>
+
+        <div class="project-card" id="project-tax">
+          <div class="project-badge">Finance / Full-Stack</div>
+          <div class="project-number">02</div>
+          <h3>Tax Automation & Filing System</h3>
+          <p class="project-desc">A full-stack tax automation platform to manage income details, calculate tax liabilities, and generate structured financial summaries. Features RESTful APIs and a modular tax engine supporting old vs. new tax regime comparison with interactive Chart.js dashboards.</p>
+          <div class="project-highlights">
+            <span>Tax Regime Comparison</span>
+            <span>Income Breakdown Charts</span>
+            <span>Automated Summaries</span>
+          </div>
+          <div class="project-tech">
+            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Chart.js</span>
+          </div>
+        </div>
+
+        <div class="project-card" id="project-focus">
+          <div class="project-badge">Productivity / AI</div>
+          <div class="project-number">03</div>
+          <h3>FocusBuddy</h3>
+          <p class="project-desc">A productivity platform with Pomodoro tracking, focus sessions, study history, and gamification features (streaks, badges). Built a real-time focus monitoring system using browser-based webcam detection with TensorFlow.js and personalized productivity insights.</p>
+          <div class="project-highlights">
+            <span>Webcam Focus Detection</span>
+            <span>Pomodoro Timer</span>
+            <span>Study Analytics</span>
+          </div>
+          <div class="project-tech">
+            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Firebase Auth</span><span>TensorFlow.js</span><span>Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="project-card" id="project-analytics">
+          <div class="project-badge">Analytics / Full-Stack</div>
+          <div class="project-number">04</div>
+          <h3>User Behavior Analytics Dashboard</h3>
+          <p class="project-desc">Developed a system to track user interactions, session activity, and feature usage across applications. Implemented event tracking and funnel analysis to identify user drop-offs and improve conversion rates. Built an analytics dashboard with data visualizations to generate actionable product insights.</p>
+          <div class="project-highlights">
+            <span>Event Tracking</span>
+            <span>Funnel Analysis</span>
+            <span>Data Visualizations</span>
+          </div>
+          <div class="project-tech">
+            <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Chart.js</span>
+          </div>
+        </div>
+
+        <div class="project-card" id="project-scanner">
+          <div class="project-badge">Cybersecurity / Python</div>
+          <div class="project-number">05</div>
+          <h3>Automated Web Vulnerability Scanner & Exploit Generator</h3>
+          <p class="project-desc">Developed a Python-based security tool to crawl web applications, identify input vectors, and detect vulnerabilities such as SQL Injection and XSS using automated payload injection and response analysis. Engineered a modular scanning and reporting system that generates proof-of-concept exploits with severity classification and produces structured terminal and HTML security reports.</p>
+          <div class="project-highlights">
+            <span>SQL Injection Detection</span>
+            <span>XSS Scanning</span>
+            <span>HTML Security Reports</span>
+          </div>
+          <div class="project-tech">
+            <span>Python</span><span>Requests</span><span>BeautifulSoup4</span><span>urllib.parse</span>
+          </div>
+        </div>
+
+        <div class="project-card" id="project-phishing">
+          <div class="project-badge">Cybersecurity / AI</div>
+          <div class="project-number">06</div>
+          <h3>Intelligent Phishing Detection & Risk Scoring System</h3>
+          <p class="project-desc">Developed a Python-based security tool to detect phishing threats in URLs using heuristic analysis, identifying anomalies such as insecure protocols, suspicious patterns, and domain manipulations. Designed an explainable risk scoring engine (0–100) to classify threats (Safe/Suspicious/Phishing) and provide actionable insights based on multiple security indicators.</p>
+          <div class="project-highlights">
+            <span>Risk Score 0–100</span>
+            <span>Heuristic URL Analysis</span>
+            <span>Threat Classification</span>
+          </div>
+          <div class="project-tech">
+            <span>Python</span><span>Regex</span><span>urllib.parse</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-label">05 — Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="contact-intro">I'm always open to new opportunities, collaborations, or just a friendly conversation. Feel free to reach out!</p>
+      <div class="contact-grid">
+        <a href="mailto:treshabhalavat2006@gmail.com" class="contact-card" id="contact-email">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">treshabhalavat2006@gmail.com</p>
+          </div>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="tel:+919484970530" class="contact-card" id="contact-phone">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.93 2 2 0 0 1 3.6 2.73h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">Phone</p>
+            <p class="contact-value">+91 9484970530</p>
+          </div>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/tresha-bhalavat" target="_blank" class="contact-card" id="contact-linkedin">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">LinkedIn</p>
+            <p class="contact-value">linkedin.com/in/tresha-bhalavat</p>
+          </div>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">TB.</span>
+      <p class="footer-text">Crafted with care · Tresha Bhalavat © 2025</p>
+      <div class="footer-socials">
+        <a href="mailto:treshabhalavat2006@gmail.com" id="footer-email" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/tresha-bhalavat" id="footer-linkedin" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       HIDDEN PDF RESUME TEMPLATE
+       This is the content that gets rendered as PDF.
+       Invisible on the page, used only by html2pdf.js
+       ========================================================= -->
+  <div id="pdf-resume" style="display:none;">
+    <div class="pdf-wrap">
+      <!-- Header -->
+      <div class="pdf-header">
+        <div class="pdf-header-main">
+          <h1 class="pdf-name">Tresha Bhalavat</h1>
+          <p class="pdf-sub">Full-Stack MERN Developer</p>
+          <div class="pdf-contact-row">
+            <span>✉ treshabhalavat2006@gmail.com</span>
+            <span>📞 +91 9484970530</span>
+            <span>🔗 linkedin.com/in/tresha-bhalavat</span>
+            <span>📍 Ahmedabad, Gujarat, India</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Professional Summary</div>
+        <p class="pdf-para">Full-Stack MERN Developer with hands-on experience in building responsive web applications, internal dashboards, REST APIs, authentication flows, and MongoDB-backed systems. Skilled in React.js, Node.js, Express.js, MongoDB, Git, API integrations, automation-based development, and cybersecurity tooling. Interested in contributing to real production systems, product workflows, and scalable web platforms.</p>
+      </div>
+
+      <!-- Education -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Education</div>
+        <div class="pdf-edu-row">
+          <div>
+            <div class="pdf-edu-school">Pandit Deendayal Energy University</div>
+            <div class="pdf-edu-deg">Bachelor of Technology in Computer Engineering — CGPA: 9.18/10</div>
+          </div>
+          <div class="pdf-date-loc">July 2024 – Present · Gandhinagar, Gujarat</div>
+        </div>
+        <div class="pdf-edu-row">
+          <div>
+            <div class="pdf-edu-school">Gujarat Technological University</div>
+            <div class="pdf-edu-deg">Diploma in Computer Engineering — CGPA: 9.72/10</div>
+          </div>
+          <div class="pdf-date-loc">Sept 2021 – June 2024 · Ahmedabad, Gujarat</div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Technical Skills</div>
+        <div class="pdf-skills-grid">
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Languages:</span> JavaScript, Python, Java, C++, SQL, PHP</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Frontend:</span> React.js, HTML5, CSS3, Tailwind CSS, Responsive UI, Component-Based Design</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Backend:</span> Node.js, Express.js, FastAPI, REST APIs, MVC Architecture, JWT Authentication</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Databases:</span> MongoDB, MySQL</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">APIs &amp; Integrations:</span> OAuth 2.0, Gmail API, Firebase Authentication, Socket.IO, Chart.js</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Security &amp; ML:</span> Scikit-learn, TensorFlow.js, BeautifulSoup4, Requests, Regex, Payload Injection, Heuristic Analysis</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Tools:</span> Git, GitHub, VS Code, Chart.js, API Testing, Debugging</div>
+          <div class="pdf-skill-row"><span class="pdf-skill-label">Core Concepts:</span> Data Structures &amp; Algorithms, OOP, API Design, Authentication, Automation, Web Crawling</div>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Work Experience</div>
+
+        <div class="pdf-exp-block">
+          <div class="pdf-exp-header">
+            <div>
+              <span class="pdf-exp-title">Web Developer Intern</span>
+              <span class="pdf-exp-company"> — Universal Technolabs</span>
+            </div>
+            <span class="pdf-date-loc">July 2023 – Aug 2023 · Ahmedabad, Gujarat</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed a responsive tours and travels platform using PHP, MySQL, HTML5, CSS, and JavaScript with an admin panel for managing platform data.</li>
+            <li>Integrated payment gateway and Google Maps API to support secure transactions and interactive location-based features.</li>
+            <li>Improved user interface structure and database-driven workflows for smoother navigation and better usability.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-exp-block">
+          <div class="pdf-exp-header">
+            <div>
+              <span class="pdf-exp-title">Python Developer Intern</span>
+              <span class="pdf-exp-company"> — Royal Technosoft</span>
+            </div>
+            <span class="pdf-date-loc">Sept 2022 · Gujarat</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Built Python automation scripts for data extraction, processing, and API-based workflows.</li>
+            <li>Debugged and optimized scripts to improve reliability, maintainability, and execution performance.</li>
+            <li>Gained practical exposure to structured development, problem-solving, and automation-based project tasks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Projects</div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">Nexus — AI Agent Platform</span>
+            <span class="pdf-proj-tech">Python, Scikit-learn, FastAPI, Node.js, Express, MongoDB, React, Socket.IO, Gmail API</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed an intelligent agent platform for automating task handling and email-based interactions using full-stack architecture.</li>
+            <li>Built a FastAPI microservice with intent classification using TF-IDF and Logistic Regression for real-time request handling.</li>
+            <li>Integrated Gmail API with OAuth 2.0 and enabled real-time communication using Socket.IO.</li>
+            <li>Designed backend APIs using Node.js, Express.js, and MongoDB to manage requests, users, and platform data.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">Tax Automation &amp; Filing System</span>
+            <span class="pdf-proj-tech">React, Node.js, Express.js, MongoDB, Chart.js</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Built a full-stack tax automation platform to manage income details, calculate tax liabilities, and generate structured financial summaries.</li>
+            <li>Designed RESTful APIs and a modular tax engine supporting old vs. new tax regime comparison.</li>
+            <li>Developed an interactive dashboard with Chart.js visualizations for income breakdown, tax insights, and tax-saving recommendations.</li>
+            <li>Implemented clean frontend-backend integration using React components, Express routes, and MongoDB data models.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">FocusBuddy</span>
+            <span class="pdf-proj-tech">React, Node.js, Express, MongoDB, Firebase Authentication, TensorFlow.js, Tailwind CSS</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed a productivity platform with Pomodoro tracking, focus sessions, study history, and gamification features (streaks, badges).</li>
+            <li>Built a real-time focus monitoring system using browser-based webcam detection with TensorFlow.js.</li>
+            <li>Created dashboard features for focus score, streaks, study analytics, and personalized productivity insights.</li>
+            <li>Implemented authentication and structured user data handling via Firebase Authentication and MongoDB.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">User Behavior Analytics Dashboard</span>
+            <span class="pdf-proj-tech">React.js, Node.js, Express.js, MongoDB, Chart.js</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed a system to track user interactions, session activity, and feature usage across applications.</li>
+            <li>Implemented event tracking and funnel analysis to identify user drop-offs and improve conversion rates.</li>
+            <li>Built an analytics dashboard with data visualizations to generate actionable product insights.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">Automated Web Vulnerability Scanner &amp; Exploit Generator</span>
+            <span class="pdf-proj-tech">Python, Requests, BeautifulSoup4, urllib.parse</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed a Python-based security tool to crawl web applications, identify input vectors, and detect vulnerabilities such as SQL Injection and XSS using automated payload injection and response analysis.</li>
+            <li>Engineered a modular scanning and reporting system that generates proof-of-concept exploits with severity classification and produces structured terminal and HTML security reports.</li>
+          </ul>
+        </div>
+
+        <div class="pdf-proj-block">
+          <div class="pdf-proj-header">
+            <span class="pdf-proj-name">Intelligent Phishing Detection &amp; Risk Scoring System</span>
+            <span class="pdf-proj-tech">Python, Regex, urllib.parse</span>
+          </div>
+          <ul class="pdf-bullets">
+            <li>Developed a Python-based security tool to detect phishing threats in URLs using heuristic analysis, identifying anomalies such as insecure protocols, suspicious patterns, and domain manipulations.</li>
+            <li>Designed an explainable risk scoring engine (0–100) to classify threats (Safe/Suspicious/Phishing) and provide actionable insights based on multiple security indicators.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="pdf-section">
+        <div class="pdf-section-title">Achievements &amp; Activities</div>
+        <ul class="pdf-bullets">
+          <li>Publicity Committee Member — Symmetry, PDEU</li>
+          <li>Cybersecurity Committee Member — ACM PDEU Student Chapter</li>
+          <li>Participated in Adobe India Hackathon, EY Techathon, and Google Hackathon</li>
+          <li>Solved 150+ Data Structures and Algorithms problems on LeetCode</li>
+          <li>Completed The Complete Full-Stack Web Development Bootcamp on Udemy</li>
+        </ul>
+      </div>
+
+    </div><!-- end pdf-wrap -->
+  </div><!-- end pdf-resume -->
+
+  <script src="script.js"></script>
+</body>
+</html>
