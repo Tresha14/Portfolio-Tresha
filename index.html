@@ -8,10 +8,11 @@
       name="description"
       content="Tresha Bhalavat’s portfolio of full-stack apps, applied AI and cybersecurity projects. Computer engineering student based in Ahmedabad, India."
     />
-    <meta name="theme-color" content="#faf9f5" />
+    <meta name="theme-color" content="#0a0b0d" />
     <link rel="icon" href="art/mark.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="sculpture.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
@@ -38,26 +39,29 @@
         <rect x="2" y="4.5" width="20" height="15" rx="3" />
         <path d="m3 6 9 7 9-7" />
       </symbol>
-      <symbol id="spark" viewBox="0 0 60 60">
-        <path
-          d="M30 2Q33 27 58 30Q33 33 30 58Q27 33 2 30Q27 27 30 2Z"
-          fill="#ffcf43"
-          stroke="#17171b"
-          stroke-linejoin="round"
-          stroke-width="2.7"
-        />
+
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
       </symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a href="#home" class="brand" aria-label="TB. Tresha Bhalavat home">TB<span>.</span></a>
+        <a href="#home" class="brand" aria-label="Tresha Bhalavat home"
+          ><svg viewBox="0 0 64 64" width="45" height="45" aria-hidden="true">
+            <path fill="currentColor" d="M10 14h46l-6 10H38L23 51H11l15-27H4z" />
+            <path fill="var(--lime)" d="M42 29h14l-5 9H37zm-7 13h16l-5 9H30z" /></svg
+        ></a>
         <nav aria-label="Main" id="navigation">
           <a href="#home" aria-current="location">Home</a>
-          <a href="#projects">Projects</a>
+          <a href="#projects">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#about">About</a>
           <a href="#skills">Skills</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
         <a class="btn dark resume" href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf"
@@ -78,15 +82,11 @@
       <section class="hero" id="home" aria-labelledby="name">
         <div class="wrap hero-body">
           <div class="intro">
-            <div class="hello">
-              Hey, I’m
-              <svg viewBox="0 0 38 38" aria-hidden="true"><path d="m5 19 2-13m7 16 9-16m-2 23 12-7" /></svg>
-            </div>
+            <p class="status mono">Open to opportunities</p>
             <h1 id="name">Tresha<br />Bhalavat<span>.</span></h1>
-            <p class="role">Full-stack developer <span>&amp;</span> AI enthusiast</p>
             <p class="summary">
-              I’m a computer engineering student building web apps, AI assistants and tools for a safer
-              internet.
+              <strong>Full-stack developer</strong> building AI applications, automation tools and security
+              dashboards.
             </p>
             <div class="actions">
               <a href="#projects" class="btn primary"
@@ -105,107 +105,63 @@
               </div>
             </div>
           </div>
-          <div class="art">
-            <svg class="portrait" role="img" aria-label="Portrait of Tresha Bhalavat" viewBox="0 0 600 600">
-              <defs>
-                <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.7" fill="#151a30" opacity=".34" />
-                </pattern>
-                <path
-                  id="silhouette"
-                  d="M104 442Q101 427 112 398Q113 349 151 327Q165 294 149 253Q139 223 153 167Q154 95 205 57Q250 17 311 47Q357 67 393 148Q421 203 423 259Q421 312 458 356Q491 367 500 404Q538 540 522 703Q322 824 80 702Q94 630 98 571Q99 488 110 441Z"
-                />
-                <clipPath id="cutout"><use href="#silhouette" /></clipPath>
-                <clipPath id="arc"><path d="M0 0H600V327A273 253 0 0 1 54 327L0 300Z" /></clipPath>
-              </defs>
-              <path fill="url(#dots)" d="M52 168h191v170H52zM375 323h190v153H375z" />
-              <path
-                class="burst"
-                fill="#3155ff"
-                d="M300 94C344 28 411 48 411 126C491 89 543 152 493 216C579 214 594 298 522 329C602 368 552 452 483 426C521 510 442 554 385 496C377 587 286 595 264 513C218 538 142 540 163 469C79 515 28 433 96 375C6 366 11 276 95 263C21 211 70 132 148 170C114 90 193 46 238 115Q262 76 300 94Z"
-              />
-              <g clip-path="url(#arc)">
-                <g transform="translate(66 1) scale(.795)">
-                  <use
-                    href="#silhouette"
-                    stroke="white"
-                    stroke-width="17"
-                    stroke-linejoin="round"
-                    fill="white"
-                  />
-                  <image
-                    href="profile.jpg"
-                    x="-360"
-                    y="-280"
-                    width="1478"
-                    height="2032"
-                    clip-path="url(#cutout)"
-                  />
-                </g>
-              </g>
-              <g class="twinkle">
-                <use href="#spark" x="71" y="58" width="69" height="69" />
-                <use href="#spark" x="35" y="117" width="36" height="36" />
-              </g>
-              <g transform="translate(489 155) rotate(13)" class="code-tag">
-                <rect x="-51" y="-40" width="108" height="86" rx="20" fill="#161619" />
-                <rect
-                  x="-55"
-                  y="-45"
-                  width="108"
-                  height="86"
-                  rx="20"
-                  fill="#fff"
-                  stroke="#161619"
-                  stroke-width="3.5"
-                />
-                <path
-                  d="m-23-14-14 13 14 12m45-25 14 13-14 12M6-23-8 21"
-                  fill="none"
-                  stroke="#161619"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="6"
-                />
-              </g>
-              <g
-                fill="none"
-                stroke="#15151a"
-                stroke-width="3.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 483C63 499 119 447 79 439C44 433 56 497 148 482m-21-16q14 7 25 15l-15 19" />
-                <path d="m530 477 25 10m-33 7 21 20m-38-9 10 22" />
-              </g>
-              <use href="#spark" x="435" y="390" width="71" height="71" />
-            </svg>
-            <div class="location">
-              <svg class="icon" viewBox="0 0 24 24">
-                <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.8" /></svg
-              >Ahmedabad, India
+
+          <figure class="stage" aria-label="Interactive generative artwork">
+            <div class="plot">
+              <canvas
+                id="sculpture"
+                aria-label="Rotating 3D line sculpture. Drag to rotate or use the arrow keys."
+                tabindex="0"
+                role="img"
+              ></canvas>
+              <i></i><i></i><i></i><i></i>
             </div>
-          </div>
+            <figcaption class="mono">
+              <span id="figure" aria-live="polite">Fig. 01 / Trefoil</span>
+              <div class="controls">
+                <button id="prev" aria-label="Previous shape">
+                  <svg class="icon"><use href="#chevron" /></svg>
+                </button>
+                <button id="play" aria-label="Pause animation">
+                  <svg class="icon"><use href="#pause" /></svg>
+                </button>
+                <button id="next" aria-label="Next shape">
+                  <svg class="icon"><use href="#chevron" /></svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section id="projects" class="wrap block">
-        <div class="projects-head">
-          <h2>
-            Projects<svg class="rays" viewBox="0 0 38 38" aria-hidden="true">
-              <path d="m5 19 2-13m7 16 9-16m-2 23 12-7" />
-            </svg>
-          </h2>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button aria-pressed="true" data-filter="all">All</button>
-            <button aria-pressed="false" data-filter="ai">AI &amp; ML</button>
-            <button aria-pressed="false" data-filter="web">Web apps</button>
-            <button aria-pressed="false" data-filter="security">Security</button>
-          </div>
+        <div class="section-head">
+          <h2><span>01</span>Selected work</h2>
+          <button class="text-link" id="more" aria-controls="archive" aria-expanded="false">
+            All projects <svg class="icon"><use href="#down" /></svg>
+          </button>
         </div>
         <div class="grid" id="gallery"></div>
-        <p class="sr" aria-live="polite" id="result"></p>
-        <button type="button" id="more" class="btn outline" aria-controls="gallery">Show all projects</button>
+        <div id="archive" hidden>
+          <div class="archive-tools">
+            <label
+              ><svg class="icon"><use href="#search" /></svg
+              ><input
+                id="query"
+                type="search"
+                placeholder="Search projects or skills"
+                aria-label="Search projects or skills"
+            /></label>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button aria-pressed="true" data-filter="all">All</button>
+              <button aria-pressed="false" data-filter="ai">AI &amp; ML</button>
+              <button aria-pressed="false" data-filter="web">Web apps</button>
+              <button aria-pressed="false" data-filter="security">Security</button>
+            </div>
+          </div>
+
+          <div id="listing"></div>
+          <p id="result" role="status"></p>
+        </div>
         <noscript
           >Explore my work on <a href="https://github.com/Tresha14">GitHub</a> or
           <a href="cv.pdf">view my resume</a>.</noscript
@@ -213,7 +169,7 @@
       </section>
       <section id="experience" class="wrap block split">
         <div>
-          <h2>Experience<span>.</span></h2>
+          <h2><span>02</span>Experience</h2>
           <a class="text-link" href="cv.pdf" target="_blank" rel="noopener"
             >View resume <svg class="icon"><use href="#arrow" /></svg
           ></a>
@@ -249,75 +205,102 @@
           </article>
         </div>
       </section>
-      <section id="about" class="wrap block split">
-        <div>
-          <h2>
-            About me<span>.</span
-            ><svg class="about-star" aria-hidden="true" viewBox="0 0 60 60"><use href="#spark" /></svg>
-          </h2>
-          <p class="bio">
-            I study computer engineering at PDEU in Gandhinagar. I like working on both sides of a product,
-            from training a model to designing the screen where someone uses it.
-          </p>
-          <p class="bio">
-            I’ve been part of the ACM PDEU cybersecurity committee and Symmetry’s publicity team, and
-            participated in hackathons by Adobe, EY and Google.
-          </p>
-          <div class="hand">250+ problems solved on LeetCode</div>
-        </div>
-        <div class="education">
-          <h3>Education</h3>
-          <article>
-            <strong>B.Tech in Computer Engineering</strong>
-            <p>Pandit Deendayal Energy University</p>
-            <small>Jul 2024 – Present · 9.15/10 CGPA</small>
-          </article>
-          <article>
-            <strong>Diploma in Computer Engineering</strong>
-            <p>Gujarat Technological University</p>
-            <small>Sep 2021 – Jun 2024 · 9.72/10 CGPA</small>
-          </article>
-          <article>
-            <strong>Full-Stack Web Development Bootcamp</strong>
-            <p>Udemy</p>
-          </article>
-        </div>
-      </section>
-      <section class="wrap block split" id="skills">
-        <h2>
-          Skill set<span>.</span
-          ><svg class="rays" viewBox="0 0 38 38" aria-hidden="true">
-            <path d="m5 19 2-13m7 16 9-16m-2 23 12-7" />
-          </svg>
-        </h2>
-        <dl>
-          <dt>Languages</dt>
-          <dd>Python, JavaScript, TypeScript, Java, C++, SQL, PHP</dd>
-          <dt>Frontend</dt>
-          <dd>React, Next.js, HTML, CSS, Tailwind CSS, Chart.js</dd>
-          <dt>Backend</dt>
-          <dd>FastAPI, Node.js, Express, REST APIs, Socket.IO, OAuth 2.0, JWT</dd>
-          <dt>AI &amp; ML</dt>
-          <dd>PyTorch, scikit-learn, TensorFlow.js, NLP, intent classification</dd>
-          <dt>Data &amp; tools</dt>
-          <dd>PostgreSQL, MySQL, MongoDB, Redis, Firebase, Docker, AWS, Git, Postman</dd>
+
+      <section class="wrap block" id="skills">
+        <h2><span>03</span>Technical skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, JavaScript, TypeScript, C, C++, Java, SQL, PHP</dd>
+          </div>
+          <div>
+            <dt>Frontend</dt>
+            <dd>
+              React.js, Next.js, HTML5, CSS3, Tailwind CSS, Chart.js, responsive UI and component-based design
+            </dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd>Node.js, Express.js, FastAPI, REST API design, MVC architecture, JWT authentication</dd>
+          </div>
+          <div>
+            <dt>AI &amp; machine learning</dt>
+            <dd>PyTorch, TensorFlow.js, scikit-learn, NLP, intent classification, logistic regression</dd>
+          </div>
+          <div>
+            <dt>Integrations</dt>
+            <dd>OAuth 2.0, Gmail API, Firebase Authentication, Socket.IO, Google Maps API</dd>
+          </div>
+          <div>
+            <dt>Automation</dt>
+            <dd>
+              Python scripting, web crawling, BeautifulSoup4, data processing, automated reporting, dashboards
+            </dd>
+          </div>
+          <div>
+            <dt>Databases</dt>
+            <dd>PostgreSQL, MySQL, MongoDB, Redis</dd>
+          </div>
+          <div>
+            <dt>Developer tools</dt>
+            <dd>Git, GitHub, VS Code, Docker, AWS, Postman, API testing and debugging</dd>
+          </div>
+          <div>
+            <dt>CS fundamentals</dt>
+            <dd>Data structures and algorithms, OOP, DBMS, operating systems, computer networks</dd>
+          </div>
         </dl>
       </section>
-      <section id="contact">
-        <div class="wrap block">
-          <h2>
-            Let’s talk<svg viewBox="0 0 60 60"><use href="#spark" /></svg>
-          </h2>
-          <p>Have a project in mind or an opportunity to share?</p>
-          <a class="contact-email" href="mailto:treshabhalavat2006@gmail.com"
-            >treshabhalavat2006@gmail.com <svg class="icon"><use href="#arrow" /></svg
-          ></a>
-          <div class="contact-links">
-            <a href="https://github.com/Tresha14">GitHub</a
-            ><a href="https://www.linkedin.com/in/tresha-bhalavat/">LinkedIn</a
-            ><a href="tel:+919484970530">Call me</a
-            ><a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf">Resume</a>
+      <section class="wrap block split" id="about">
+        <div>
+          <h2><span>04</span>About me</h2>
+          <div class="identity">
+            <img src="profile.jpg" alt="Tresha Bhalavat" width="120" height="144" loading="lazy" />
+            <div>
+              <strong>Tresha Bhalavat</strong>
+              <p>Ahmedabad, India</p>
+              <a href="https://github.com/Tresha14" class="text-link"
+                >GitHub <svg class="icon"><use href="#arrow" /></svg
+              ></a>
+            </div>
           </div>
+        </div>
+        <div>
+          <p class="bio">
+            I study computer engineering at PDEU in Gandhinagar. I like working across the stack, from
+            training an intent classifier to designing the interface where someone uses it.
+          </p>
+          <p class="bio">
+            I’ve helped organise cybersecurity workshops with ACM PDEU and promoted university events with
+            Symmetry. I’ve also participated in hackathons by Adobe, EY and Google and solved 250+ problems on
+            LeetCode.
+          </p>
+          <div class="education">
+            <h3>Education</h3>
+            <article>
+              <strong>B.Tech in Computer Engineering</strong>
+              <p>Pandit Deendayal Energy University</p>
+              <small>Jul 2024 – Present · 9.15/10 CGPA</small>
+            </article>
+            <article>
+              <strong>Diploma in Computer Engineering</strong>
+              <p>Gujarat Technological University</p>
+              <small>Sep 2021 – Jun 2024 · 9.72/10 CGPA</small>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="wrap block">
+        <h2><span>05</span>Get in touch</h2>
+        <p>Open to internships, engineering roles and collaborations.</p>
+        <a class="contact-email" href="mailto:treshabhalavat2006@gmail.com"
+          >treshabhalavat2006@gmail.com <svg class="icon"><use href="#arrow" /></svg
+        ></a>
+        <div class="contact-links">
+          <a href="https://github.com/Tresha14">GitHub</a
+          ><a href="https://www.linkedin.com/in/tresha-bhalavat/">LinkedIn</a
+          ><a href="tel:+919484970530">Call me</a
+          ><a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf">Resume</a>
         </div>
       </section>
     </main>

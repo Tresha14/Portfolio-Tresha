@@ -1,27 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
   <defs>
-    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.25" fill="#191923" opacity=".24"/></pattern>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 30V0H30" fill="none" stroke="white" stroke-width="2" opacity=".4"/></pattern>
-    <pattern id="rings" width="480" height="300" patternUnits="userSpaceOnUse"><g stroke="white" fill="none" opacity=".52" stroke-width="1.5"><circle cx="240" cy="150" r="80" fill="none"/>
-<circle cx="240" cy="150" r="104" fill="none"/>
-<circle cx="240" cy="150" r="128" fill="none"/>
-<circle cx="240" cy="150" r="152" fill="none"/>
-<circle cx="240" cy="150" r="176" fill="none"/>
-<circle cx="240" cy="150" r="200" fill="none"/>
-<circle cx="240" cy="150" r="224" fill="none"/>
-<circle cx="240" cy="150" r="248" fill="none"/>
-<circle cx="240" cy="150" r="272" fill="none"/></g></pattern>
+    <radialGradient id="glow"><stop stop-color="#143e5b"/><stop offset="1" stop-color="#0d1b2a"/></radialGradient>
+    <pattern id="lines" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#68ceff" opacity=".19" fill="none"/></pattern>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#43cbff" stop-opacity="0"/><stop offset=".54" stop-color="#43cbff" stop-opacity=".12"/><stop offset="1" stop-color="#76e8ff" stop-opacity=".84"/></linearGradient>
+    <g id="node"><circle r="15" fill="#5fdfff" opacity=".15"/><circle r="9" stroke="#68deff" fill="none"/><circle r="4.2" fill="#b9f9ff"/></g>
   </defs>
-  <rect x="0" y="0" width="480" height="300" rx="0" fill="#91e1ca"/>
-  <rect x="0" y="0" width="480" height="300" rx="0" fill="url(#dots)"/>
-  <g stroke="#191923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g stroke-width="2.5"><g transform="translate(240 150) rotate(0)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(45)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(90)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(135)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(180)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(225)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(270)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g>
-<g transform="translate(240 150) rotate(315)"><path d="M10 0H164" fill="none"/><circle cx="164" cy="0" r="9" fill="#fffefa"/></g></g><g transform="translate(5 7)" fill="#191923"><path d="M240 42Q283 76 333 78V133Q333 210 240 256Q147 210 147 133V78Q197 76 240 42Z" fill="#191923"/></g><path d="M240 42Q283 76 333 78V133Q333 210 240 256Q147 210 147 133V78Q197 76 240 42Z" fill="#fffefa"/><path d="M240 66Q277 90 313 94V133Q313 193 240 234Q167 193 167 133V94Q203 90 240 66Z" fill="#21b89b"/><path d="M240 66Q277 90 313 94V133Q313 193 240 234Z" fill="#65d6ba"/><path stroke-width="12" d="M218 150V127a22 22 0 0 1 44 0V150"/><rect x="201" y="134" width="78" height="57" rx="10" fill="#ffcf47"/><circle cx="240" cy="157" r="7" fill="#191923"/><path d="M240 160V173" fill="none"/><g transform="translate(343 91) scale(0.8)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#fffefa"/></g><g transform="translate(135 205) scale(0.5666666666666667)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#ffcf47"/></g>
+  <rect width="640" height="320" fill="url(#glow)"/>
+  <rect width="640" height="320" fill="url(#lines)"/>
+  <g transform="translate(320 160)">
+    <g stroke="#6ad4ff" fill="none">
+      <path d="M0-160V160M-320 0H320M-160-160 160 160M-160 160 160-160" opacity=".36"/>
+      <circle r="209" opacity=".35"/><circle r="176" stroke-dasharray="3 10" opacity=".8"/>
+      <circle r="142" stroke-width="1.5"/><circle r="132" stroke-width="6" stroke-dasharray="1.8 7.42"/>
+      <circle r="106"/><circle r="72"/><circle r="36"/>
+      <path d="M-157 0h25M132 0h25M0-156v25M0 156v-25" stroke-width="4"/>
+    </g>
+    <path d="M0 0 -72-122A142 142 0 0 1 121-74Z" fill="url(#sweep)"/>
+    <path d="M0 0 121-74" stroke="#98f7ff" stroke-width="3"/>
+    <use href="#node" x="78" y="-62"/><use href="#node" x="-41" y="-79"/><use href="#node" x="-85" y="33"/><use href="#node" x="24" y="53"/>
+    <circle r="5" fill="#d7ffff"/>
   </g>
 </svg>

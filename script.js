@@ -4,11 +4,10 @@ const projects = [
     title: 'InterLens',
     category: 'ai',
     art: 'interview',
-    tint: '#aabafa',
     summary:
-      'A live interview copilot that connects spoken answers, pauses and visual cues to moments worth revisiting.',
+      'An interview copilot that combines live transcripts, speech and video to suggest follow-up questions.',
     detail:
-      'I co-developed InterLens with Aryan Gupta. We trained 11 models in PyTorch and combined signals from video, speech and transcripts. Interviewers can review suggested follow-ups and edit feedback before sharing it. The scoring models use synthetic data and still need validation on real interviews.',
+      'I co-developed InterLens with Aryan Gupta. We trained 11 PyTorch models. When the transcript fell behind during calls, we moved Whisper to the GPU. Replaying one recorded interview, we measured a drop in median delay from 169.7 seconds to 1.5 seconds. Interviewers review feedback before sharing it. Scores trained on synthetic examples still need validation against human ratings.',
     tech: ['PyTorch', 'FastAPI', 'Next.js', 'LiveKit'],
     repo: 'InterLens',
     prototype: 'minor_prjct',
@@ -17,9 +16,7 @@ const projects = [
     title: 'NexusAI',
     category: 'ai',
     art: 'nexus',
-    tint: '#ffce8e',
-    summary:
-      'A chat assistant that understands everyday requests, looks up messages and sends email through Gmail.',
+    summary: 'A chat assistant that routes requests to Gmail or Gemini using a custom intent classifier.',
     detail:
       'I trained an intent classifier with TF-IDF and logistic regression to route requests. A Node.js service connects to Gmail through OAuth, sends progress updates over Socket.IO and passes the results to Gemini for a conversational reply.',
     tech: ['React', 'Node.js', 'scikit-learn', 'Gemini'],
@@ -29,9 +26,8 @@ const projects = [
     title: 'NetSecure',
     category: 'security',
     art: 'shield',
-    tint: '#9de1cb',
     summary:
-      'A dashboard that brings network assessments, traffic insights and security reports into one place.',
+      'A security dashboard that runs assessments in the background and turns findings into shareable reports.',
     detail:
       'During my cybersecurity internship at Uptricks, I built a workspace for organising assessments by project. Teams can review findings, track background jobs and export reports as PDF or HTML. Celery and Redis handle long-running tasks while the dashboard stays responsive.',
     tech: ['FastAPI', 'React', 'PostgreSQL', 'Docker'],
@@ -40,8 +36,6 @@ const projects = [
   {
     title: 'RefineAI',
     category: 'ai',
-    art: 'code',
-    tint: '#d8c4fa',
     summary:
       'A code review tool that finds duplicate or unused code and suggests smaller, clearer revisions.',
     detail:
@@ -51,8 +45,6 @@ const projects = [
   {
     title: 'FocusBuddy',
     category: 'web',
-    art: 'timer',
-    tint: '#fcae9f',
     summary:
       'A study companion with Pomodoro timers, optional webcam-based focus tracking and a personal progress dashboard.',
     detail:
@@ -64,8 +56,6 @@ const projects = [
   {
     title: 'TaxWise',
     category: 'web',
-    art: 'tax',
-    tint: '#f7dc7d',
     summary:
       'A tax calculator and filing assistant for comparing India’s old and new income tax regimes side by side.',
     detail:
@@ -76,8 +66,6 @@ const projects = [
   {
     title: 'Candidate Dashboard',
     category: 'web',
-    art: 'candidate',
-    tint: '#a9d6fc',
     summary:
       'A responsive workspace for finding applicants, checking application status and reviewing candidate profiles.',
     detail:
@@ -89,8 +77,6 @@ const projects = [
   {
     title: 'QuestHub',
     category: 'web',
-    art: 'quest',
-    tint: '#c5bafa',
     summary: 'A challenge platform where people complete quests, submit proof and earn rewards after review.',
     detail:
       'I built separate flows for participants and administrators. Participants follow progress on a leaderboard, while organisers create quests, review submissions and manage rewards.',
@@ -99,8 +85,6 @@ const projects = [
   {
     title: 'Talent Connect Hub',
     category: 'web',
-    art: 'talent',
-    tint: '#bce5b1',
     summary:
       'A recruitment portal that brings employer requests and job applications into one hiring workflow.',
     detail:
@@ -110,8 +94,6 @@ const projects = [
   {
     title: 'User Behavior Analytics',
     category: 'web',
-    art: 'analytics',
-    tint: '#ffbfca',
     summary: 'An analytics dashboard that shows where users spend time and where they leave a product flow.',
     detail:
       'I connected interaction events to individual sessions and built funnel charts to compare feature usage. Teams can see which steps lose the most users and decide where to improve the experience.',
@@ -120,8 +102,6 @@ const projects = [
   {
     title: 'Web Vulnerability Scanner',
     category: 'security',
-    art: 'audit',
-    tint: '#abd6d8',
     summary:
       'A web security assessment project that groups findings by severity and creates readable HTML reports.',
     detail:
@@ -131,8 +111,6 @@ const projects = [
   {
     title: 'Phishing Detection',
     category: 'security',
-    art: 'phishing',
-    tint: '#ffc49d',
     summary: 'An explainable risk score that helps people understand why a link might be suspicious.',
     detail:
       'I built a Python tool that reviews URL characteristics and summarises warning signs. It pairs a score from 0 to 100 with an explanation and a simple risk classification.',
@@ -175,11 +153,14 @@ const gallery = document.querySelector('#gallery');
 const dialog = document.querySelector('dialog');
 const filters = document.querySelectorAll('[data-filter]');
 const more = document.querySelector('#more');
-const pageSize = 6;
+const archive = document.querySelector('#archive');
+const listing = document.querySelector('#listing');
+const search = document.querySelector('#query');
 const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 
 function art(project) {
-  return `<span class="visual" aria-hidden="true" style="--tint:${project.tint}"><img src="art/${project.art}.svg" alt="" width="480" height="300" loading="lazy"></span>`;
+  if (!project.art) return '';
+  return `<span class="visual" aria-hidden="true"><img src="art/${project.art}.svg" alt="" width="640" height="320" loading="lazy"></span>`;
 }
 function tags(project) {
   return `<span class="tags">${project.tech.map((t) => `<span>${t}</span>`).join('')}</span>`;
@@ -216,46 +197,85 @@ dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
 
-const cards = projects.map((project) => {
-  const card = document.createElement('button');
-  card.className = 'card';
-  card.setAttribute('aria-haspopup', 'dialog');
-  card.innerHTML = `${art(project)}
+function projectButton(project, type, content) {
+  const button = document.createElement('button');
+  button.className = type;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.innerHTML = content;
+  button.onclick = () => openProject(project);
+  return button;
+}
+
+for (const project of projects.filter((project) => project.art)) {
+  const feature = document.createElement('article');
+  feature.className = 'feature';
+  feature.append(
+    projectButton(
+      project,
+      'card',
+      `${art(project)}
     <span class="card-heading">${project.title}${arrow}</span>
-    <span class="card-copy">${project.summary}</span>${tags(project)}`;
-  card.onclick = () => openProject(project);
-  gallery.append(card);
-  return card;
+    <span class="card-copy">${project.summary}</span>${tags(project)}`,
+    ),
+  );
+  const source = document.createElement('a');
+  source.className = 'repo';
+  source.href = 'https://github.com/Tresha14/' + project.repo;
+  source.setAttribute('aria-label', project.title + ' on GitHub');
+  source.innerHTML = '<svg class="icon"><use href="#github"/></svg>';
+  feature.append(source);
+  gallery.append(feature);
+}
+
+const rows = projects.map((project) => {
+  const row = projectButton(
+    project,
+    'row',
+    `<span><strong class="card-heading">${project.title}</strong>
+    <small>${project.tech.join(' · ')}</small></span>
+    <span class="description">${project.summary}</span>${arrow}`,
+  );
+  listing.append(row);
+  return row;
 });
-function render(category, expanded = false) {
+let category = 'all';
+function filterArchive() {
   let count = 0;
-  cards.forEach((card, i) => {
-    const match = category === 'all' || projects[i].category === category;
-    card.hidden = !match || (!expanded && count >= pageSize);
+  const terms = search.value.trim().toLowerCase().split(/\s+/);
+  projects.forEach((project, i) => {
+    const content = [project.title, project.summary, project.detail, ...project.tech].join(' ').toLowerCase();
+    const match =
+      (category === 'all' || category === project.category) && terms.every((t) => content.includes(t));
+    rows[i].hidden = !match;
     if (match) count++;
   });
-  more.hidden = count <= pageSize;
-  more.innerHTML =
-    (expanded ? 'Show fewer projects' : `View all ${count} projects`) +
-    '<svg class="icon" aria-hidden="true"><use href="#down"/></svg>';
-  more.setAttribute('aria-expanded', String(expanded));
-  document.querySelector('#result').textContent =
-    `Showing ${expanded ? count : Math.min(count, pageSize)} of ${count} projects`;
+  document.querySelector('#result').textContent = count
+    ? `Showing ${count} of ${projects.length} projects`
+    : 'No matches. Try another keyword or category.';
 }
-for (const button of filters) {
+filters.forEach((button) => {
   button.onclick = () => {
+    category = button.dataset.filter;
     filters.forEach((f) => f.setAttribute('aria-pressed', String(f === button)));
-    render(button.dataset.filter);
+    filterArchive();
   };
-}
-more.onclick = () => {
-  const expand = more.getAttribute('aria-expanded') !== 'true';
-  render(document.querySelector('.filters [aria-pressed="true"]').dataset.filter, expand);
-  if (expand) {
-    cards.filter((card) => !card.hidden)[pageSize].focus({ preventScroll: true });
-  } else {
-    document.querySelector('#projects').scrollIntoView();
-    document.querySelector('.filters [aria-pressed="true"]').focus({ preventScroll: true });
+});
+search.oninput = filterArchive;
+
+function showArchive(open) {
+  archive.hidden = !open;
+  gallery.hidden = open;
+  more.setAttribute('aria-expanded', String(open));
+  more.innerHTML =
+    (open ? 'Featured work' : `All ${projects.length} projects`) +
+    '<svg class="icon" aria-hidden="true"><use href="#down"/></svg>';
+  document.querySelector('#projects h2').innerHTML =
+    '<span>01</span>' + (open ? 'Project archive' : 'Selected work');
+  if (open) {
+    filterArchive();
+    search.focus({ preventScroll: true });
+    document.querySelector('#projects').scrollIntoView({ block: 'start' });
   }
-};
-render('all');
+}
+more.onclick = () => showArchive(archive.hidden);
+showArchive(false);
