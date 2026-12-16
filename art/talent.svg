@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.25" fill="#191923" opacity=".24"/></pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 30V0H30" fill="none" stroke="white" stroke-width="2" opacity=".4"/></pattern>
+    <pattern id="rings" width="480" height="300" patternUnits="userSpaceOnUse"><g stroke="white" fill="none" opacity=".52" stroke-width="1.5"><circle cx="240" cy="150" r="80" fill="none"/>
+<circle cx="240" cy="150" r="104" fill="none"/>
+<circle cx="240" cy="150" r="128" fill="none"/>
+<circle cx="240" cy="150" r="152" fill="none"/>
+<circle cx="240" cy="150" r="176" fill="none"/>
+<circle cx="240" cy="150" r="200" fill="none"/>
+<circle cx="240" cy="150" r="224" fill="none"/>
+<circle cx="240" cy="150" r="248" fill="none"/>
+<circle cx="240" cy="150" r="272" fill="none"/></g></pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="#bce5b1"/>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="url(#dots)"/>
+  <g stroke="#191923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(-9 170 150)"><g transform="translate(5 7)" fill="#191923"><rect x="92" y="73" width="147" height="156" rx="18" fill="#191923"/></g><rect x="92" y="73" width="147" height="156" rx="18" fill="#fffefa"/><g transform="translate(163 139)"><path d="M-37 36a37 31 0 0 1 74 0Z" fill="#8ad2ac"/><circle cx="0" cy="-14" r="22" fill="#8ad2ac"/></g><path d="M133 204h60" fill="none"/></g><g transform="rotate(9 305 150)"><g transform="translate(5 7)" fill="#191923"><rect x="237" y="67" width="147" height="156" rx="18" fill="#191923"/></g><rect x="237" y="67" width="147" height="156" rx="18" fill="#fffefa"/><g transform="translate(312 136)"><path d="M-37 36a37 31 0 0 1 74 0Z" fill="#97aaff"/><circle cx="0" cy="-14" r="22" fill="#97aaff"/></g><path d="M282 201h60" fill="none"/></g><g transform="translate(236 178)"><circle cx="0" cy="0" r="34" fill="#ffcf47"/><path d="M-15 0h30M0-15v30" fill="none"/></g>
+  </g>
+</svg>

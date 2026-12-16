@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.25" fill="#191923" opacity=".24"/></pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 30V0H30" fill="none" stroke="white" stroke-width="2" opacity=".4"/></pattern>
+    <pattern id="rings" width="480" height="300" patternUnits="userSpaceOnUse"><g stroke="white" fill="none" opacity=".52" stroke-width="1.5"><circle cx="240" cy="150" r="80" fill="none"/>
+<circle cx="240" cy="150" r="104" fill="none"/>
+<circle cx="240" cy="150" r="128" fill="none"/>
+<circle cx="240" cy="150" r="152" fill="none"/>
+<circle cx="240" cy="150" r="176" fill="none"/>
+<circle cx="240" cy="150" r="200" fill="none"/>
+<circle cx="240" cy="150" r="224" fill="none"/>
+<circle cx="240" cy="150" r="248" fill="none"/>
+<circle cx="240" cy="150" r="272" fill="none"/></g></pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="#f7dc7d"/>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="url(#dots)"/>
+  <g stroke="#191923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(-10 240 150)"><g transform="translate(5 7)" fill="#191923"><rect x="149" y="48" width="151" height="198" rx="14" fill="#191923"/></g><rect x="149" y="48" width="151" height="198" rx="14" fill="#fffefa"/><rect x="165" y="65" width="119" height="46" rx="8" fill="#a6e2ba"/><rect x="166" y="129" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="208" y="129" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="250" y="129" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="166" y="163" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="208" y="163" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="250" y="163" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="166" y="197" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="208" y="197" width="31" height="25" rx="6" fill="#191923"/>
+<rect x="250" y="197" width="31" height="25" rx="6" fill="#ffcf47"/></g><g transform="rotate(10 310 170)"><g transform="translate(5 7)" fill="#191923"><circle cx="313" cy="181" r="61" fill="#191923"/></g><circle cx="313" cy="181" r="61" fill="#ffa936"/><circle cx="313" cy="181" r="48" fill="#ffcf47"/><path stroke-width="5" d="M294 157h39m-39 12h39m-39-12h10c24 0 24 25 0 25h-9l28 25"/></g><g transform="translate(343 80) scale(0.8666666666666667)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#fffefa"/></g>
+  </g>
+</svg>

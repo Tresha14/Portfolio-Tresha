@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.25" fill="#191923" opacity=".24"/></pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 30V0H30" fill="none" stroke="white" stroke-width="2" opacity=".4"/></pattern>
+    <pattern id="rings" width="480" height="300" patternUnits="userSpaceOnUse"><g stroke="white" fill="none" opacity=".52" stroke-width="1.5"><circle cx="240" cy="150" r="80" fill="none"/>
+<circle cx="240" cy="150" r="104" fill="none"/>
+<circle cx="240" cy="150" r="128" fill="none"/>
+<circle cx="240" cy="150" r="152" fill="none"/>
+<circle cx="240" cy="150" r="176" fill="none"/>
+<circle cx="240" cy="150" r="200" fill="none"/>
+<circle cx="240" cy="150" r="224" fill="none"/>
+<circle cx="240" cy="150" r="248" fill="none"/>
+<circle cx="240" cy="150" r="272" fill="none"/></g></pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="#ffbfca"/>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="url(#grid)"/>
+  <g stroke="#191923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(-5 240 150)"><g transform="translate(5 7)" fill="#191923"><rect x="115" y="65" width="245" height="170" rx="14" fill="#191923"/></g><rect x="115" y="65" width="245" height="170" rx="14" fill="#fffefa"/><path d="M115 103H360" fill="none"/><circle cx="136" cy="85" r="5" fill="#ffcf47"/>
+<circle cx="156" cy="85" r="5" fill="#f89278"/>
+<circle cx="176" cy="85" r="5" fill="#95e9b6"/><rect x="145" y="183" width="22" height="31" rx="3" fill="#ffc14c"/>
+<rect x="185" y="170" width="22" height="44" rx="3" fill="#ff7989"/>
+<rect x="225" y="157" width="22" height="57" rx="3" fill="#8ba6ff"/>
+<rect x="265" y="144" width="22" height="70" rx="3" fill="#ffc14c"/>
+<rect x="305" y="131" width="22" height="83" rx="3" fill="#3155ff"/></g><g transform="translate(353 103) scale(1)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#ffcf47"/></g><g transform="translate(394 143) scale(0.5)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#fffefa"/></g>
+  </g>
+</svg>

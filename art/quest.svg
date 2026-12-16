@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.25" fill="#191923" opacity=".24"/></pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 30V0H30" fill="none" stroke="white" stroke-width="2" opacity=".4"/></pattern>
+    <pattern id="rings" width="480" height="300" patternUnits="userSpaceOnUse"><g stroke="white" fill="none" opacity=".52" stroke-width="1.5"><circle cx="240" cy="150" r="80" fill="none"/>
+<circle cx="240" cy="150" r="104" fill="none"/>
+<circle cx="240" cy="150" r="128" fill="none"/>
+<circle cx="240" cy="150" r="152" fill="none"/>
+<circle cx="240" cy="150" r="176" fill="none"/>
+<circle cx="240" cy="150" r="200" fill="none"/>
+<circle cx="240" cy="150" r="224" fill="none"/>
+<circle cx="240" cy="150" r="248" fill="none"/>
+<circle cx="240" cy="150" r="272" fill="none"/></g></pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="#c5bafa"/>
+  <rect x="0" y="0" width="480" height="300" rx="0" fill="url(#rings)"/>
+  <g stroke="#191923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="rotate(8 240 150)"><path d="M189 83H124Q126 157 212 160M291 83H356Q354 157 268 160" fill="#fffefa"/><g transform="translate(5 7)" fill="#191923"><path d="M165 58H315Q315 165 253 183V211L286 222V241H194V222L227 211V183Q165 165 165 58Z" fill="#191923"/></g><path d="M165 58H315Q315 165 253 183V211L286 222V241H194V222L227 211V183Q165 165 165 58Z" fill="#ffcf47"/><g transform="translate(240 116) scale(1.2)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#fffefa"/></g></g><g transform="translate(104 165) scale(0.6666666666666666)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#ffcf47"/></g><g transform="translate(347 61) scale(0.8333333333333334)"><path d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z" fill="#fffefa"/></g><g transform="translate(325 183)"><path d="M0 0 5-22M12 6 29-15M23 16 43 8" fill="none"/></g>
+  </g>
+</svg>
