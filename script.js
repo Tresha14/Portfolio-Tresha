@@ -134,9 +134,12 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
+document.querySelector('#mute').onclick = () => document.querySelector('#sound').click();
+const header = document.querySelector('header');
 const sections = Array.from(nav.querySelectorAll('a'), (a) => [a, document.querySelector(a.hash)]);
 function setActive() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  header.classList.toggle('scrolled', scrollY > 28);
   const active = bottom
     ? sections.at(-1)
     : sections.filter(([, el]) => el.getBoundingClientRect().top <= 135).at(-1);
@@ -160,7 +163,7 @@ const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 
 function art(project) {
   if (!project.art) return '';
-  return `<span class="visual" aria-hidden="true"><img src="art/${project.art}.svg" alt="" width="640" height="320" loading="lazy"></span>`;
+  return `<span class="visual ${project.art}" aria-hidden="true"><img src="art/projects.webp" alt="" width="1024" height="1536" loading="lazy"></span>`;
 }
 function tags(project) {
   return `<span class="tags">${project.tech.map((t) => `<span>${t}</span>`).join('')}</span>`;
@@ -279,3 +282,42 @@ function showArchive(open) {
 }
 more.onclick = () => showArchive(archive.hidden);
 showArchive(false);
+
+// Keep the example in the intro connected to its full project write-up.
+for (const button of document.querySelectorAll('[data-project]')) {
+  const example = projects.find((p) => p.title === button.dataset.project);
+  button.addEventListener('click', () => openProject(example));
+}
+
+// The sky sparkles are positioned independently of the text and leave the illustration still.
+const sky = document.querySelector('.sky');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+for (let i = 0; i < 44; ++i) {
+  const star = document.createElement('i');
+  star.style.left = ((i * 38.2 + 5) % 100) + '%';
+  star.style.top = ((i * i * 7.1 + 10) % 41) + '%';
+  star.style.animationDelay = -((i * 1.35) % 4.5) + 's';
+  sky.append(star);
+}
+const cat = document.querySelector('.cat');
+cat.addEventListener('click', () => {
+  const heart = cat.querySelector('svg');
+  if (motion.matches) {
+    cat.classList.toggle('loved');
+    return;
+  }
+  for (let i = 0; i < 5; i++) {
+    const pop = heart.cloneNode(true);
+    cat.append(pop);
+    const x = (i - 2) * 15;
+    const anim = pop.animate(
+      [
+        { transform: 'translate(0, 0) scale(.35)', opacity: 0 },
+        { opacity: 1, offset: 0.2 },
+        { transform: `translate(${x}px, ${-70 + Math.abs(x)}px) scale(1.25)`, opacity: 0 },
+      ],
+      { duration: 1000, delay: i * 72, easing: 'ease-out' },
+    );
+    anim.onfinish = () => pop.remove();
+  }
+});

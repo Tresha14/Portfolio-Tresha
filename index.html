@@ -3,16 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Tresha Bhalavat — Full-stack Developer</title>
+    <title>Tresha Bhalavat — Full-Stack Developer</title>
     <meta
       name="description"
       content="Tresha Bhalavat’s portfolio of full-stack apps, applied AI and cybersecurity projects. Computer engineering student based in Ahmedabad, India."
     />
-    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="theme-color" content="#0b0828" />
     <link rel="icon" href="art/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    <script defer src="sculpture.js"></script>
+    <link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="art/sunset.webp" />
+    <meta property="og:title" content="Tresha Bhalavat — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Explore my work in applied AI, full-stack development and cybersecurity."
+    />
+    <meta property="og:image" content="https://portfolio-tresha.vercel.app/art/sunset.webp" />
+    <script defer src="lofi.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
@@ -40,9 +48,17 @@
         <path d="m3 6 9 7 9-7" />
       </symbol>
 
-      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14" /></symbol>
-      <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z" /></symbol>
+      <symbol id="scroll" viewBox="0 0 20 20">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M2 2h4v3h3v3h2V5h3V2h4v4h-3v3h-3v2H8V9H5V6H2zm0 8h4v3h3v3h2v-3h3v-3h4v4h-3v3h-3v2H8v-2H5v-3H2Z"
+        />
+      </symbol>
+      <symbol id="love" viewBox="0 0 13 12">
+        <path fill="#ff75a9" stroke="none" d="M0 2h2V0h3v2h3V0h3v2h2v4h-2v2H9v2H8v2H5v-2H4V8H2V6H0Z" />
+        <path fill="#ffd2eb" stroke="none" d="M2 2h2v2H2Z" />
+      </symbol>
       <symbol id="search" viewBox="0 0 24 24">
         <circle cx="10" cy="10" r="7" />
         <path d="m15 15 6 6" />
@@ -51,86 +67,111 @@
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a href="#home" class="brand" aria-label="Tresha Bhalavat home"
-          ><svg viewBox="0 0 64 64" width="45" height="45" aria-hidden="true">
-            <path fill="currentColor" d="M10 14h46l-6 10H38L23 51H11l15-27H4z" />
-            <path fill="var(--lime)" d="M42 29h14l-5 9H37zm-7 13h16l-5 9H30z" /></svg
-        ></a>
+        <a href="#home" class="brand" aria-label="tresha.dev — Tresha Bhalavat home"
+          ><img src="art/mark.svg" width="37" height="34" alt="" />tresha<span>.dev</span></a
+        >
         <nav aria-label="Main" id="navigation">
           <a href="#home" aria-current="location">Home</a>
-          <a href="#projects">Work</a>
+          <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="btn dark resume" href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf"
-          >Resume <svg class="icon"><use href="#download" /></svg
-        ></a>
-        <button
-          type="button"
-          id="menu"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="navigation"
-        >
-          <span></span><span></span>
-        </button>
+        <div class="quick">
+          <button id="mute" aria-label="Turn off music" title="Turn off music">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+          </button>
+          <a class="btn dark resume" href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf"
+            >Resume <svg class="icon"><use href="#download" /></svg
+          ></a>
+          <button
+            type="button"
+            id="menu"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
     <main id="main">
       <section class="hero" id="home" aria-labelledby="name">
+        <div class="horizon">
+          <img src="art/sunset.webp" alt="" width="1672" height="941" fetchpriority="high" />
+          <div class="sky" aria-hidden="true"></div>
+          <button class="cat" aria-label="Pet the rooftop cat" title="Pet the cat">
+            <svg class="icon" aria-hidden="true"><use href="#love" /></svg>
+          </button>
+        </div>
         <div class="wrap hero-body">
           <div class="intro">
-            <p class="status mono">Open to opportunities</p>
-            <h1 id="name">Tresha<br />Bhalavat<span>.</span></h1>
+            <p class="status"><i aria-hidden="true"></i>Available for work</p>
+            <h1 id="name">
+              <span class="greeting"
+                >Hey, I’m
+                <svg class="wave" aria-hidden="true" viewBox="0 0 26 26">
+                  <g fill="#ffbf57">
+                    <path
+                      d="M2 11h2v-1h2V8h2V5h3V3h3v2h2V4h2v2h1v3h1v4h1v-2h3v6h-2v4h-2v2h-3v2h-7v-2H8v-2H6v-3H4v-3H2z"
+                    />
+                  </g>
+                  <path
+                    fill="#ffe58e"
+                    d="M3 11h2v2H3zm3-3h2v2H6zm3-3h2v2H9zm3-2h2v2h-2zm4 1h2v2h-2zm5 7h2v2h-2zm-10 8h2v2h-2zm-2-3h2v3H9z"
+                  />
+                  <path
+                    fill="#ed823d"
+                    d="M5 10h1v2H5zm1 2h2v3H6zm2 3h2v1H8zm0-7h1v2H8zm1 2h2v3H9zm2 3h1v1h-1zm0-8h1v3h-1zm1 3h2v3h-2zm3-3h1v4h-1zm1 4h1v3h-1zm4 4h1v3h-2v-1h1zm-2 3h2v2h-2zm-2 2h2v2h-2zm6-1h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-8 2h8v2h-8z"
+                  />
+                  <path
+                    fill="#c8acff"
+                    d="M1 4h2v2H1zm2-2h4v2H3zm17-2h2v2h-2zm2 2h2v2h-2zm2 2h2v4h-2zM0 18h2v3H0zm2 3h2v2H2zm2 2h3v2H4z"
+                  /></svg
+              ></span>
+              <span class="gradient-name">Tresha Bhalavat</span>
+            </h1>
+            <p class="role">
+              <span aria-hidden="true">&gt;</span> <b>Full-Stack Developer</b><i aria-hidden="true"></i>
+            </p>
             <p class="summary">
-              <strong>Full-stack developer</strong> building AI applications, automation tools and security
-              dashboards.
+              I’m a computer engineering student at PDEU. Give me a repetitive task and I’ll find a way to
+              automate it. I built <button data-project="NexusAI" aria-haspopup="dialog">NexusAI</button> so
+              you can manage Gmail through chat.
             </p>
             <div class="actions">
               <a href="#projects" class="btn primary"
                 >View projects <svg class="icon"><use href="#down" /></svg
               ></a>
-              <div class="socials">
-                <a href="https://github.com/Tresha14" aria-label="GitHub" title="GitHub"
-                  ><svg class="icon"><use href="#github" /></svg
-                ></a>
-                <a href="https://www.linkedin.com/in/tresha-bhalavat/" aria-label="LinkedIn" title="LinkedIn"
-                  ><svg class="icon"><use href="#linkedin" /></svg
-                ></a>
-                <a href="mailto:treshabhalavat2006@gmail.com" aria-label="Email Tresha" title="Email"
-                  ><svg class="icon"><use href="#email" /></svg
-                ></a>
-              </div>
+              <a href="#contact" class="btn talk"
+                >Let’s talk <svg class="icon"><use href="#arrow" /></svg
+              ></a>
             </div>
           </div>
-
-          <figure class="stage" aria-label="Interactive generative artwork">
-            <div class="plot">
-              <canvas
-                id="sculpture"
-                aria-label="Rotating 3D line sculpture. Drag to rotate or use the arrow keys."
-                tabindex="0"
-                role="img"
-              ></canvas>
-              <i></i><i></i><i></i><i></i>
-            </div>
-            <figcaption class="mono">
-              <span id="figure" aria-live="polite">Fig. 01 / Trefoil</span>
-              <div class="controls">
-                <button id="prev" aria-label="Previous shape">
-                  <svg class="icon"><use href="#chevron" /></svg>
-                </button>
-                <button id="play" aria-label="Pause animation">
-                  <svg class="icon"><use href="#pause" /></svg>
-                </button>
-                <button id="next" aria-label="Next shape">
-                  <svg class="icon"><use href="#chevron" /></svg>
-                </button>
-              </div>
-            </figcaption>
-          </figure>
+        </div>
+        <div class="wrap console">
+          <div class="socials">
+            <a href="https://github.com/Tresha14" aria-label="GitHub" title="GitHub"
+              ><svg class="icon"><use href="#github" /></svg
+            ></a>
+            <a href="https://www.linkedin.com/in/tresha-bhalavat/" aria-label="LinkedIn" title="LinkedIn"
+              ><svg class="icon"><use href="#linkedin" /></svg
+            ></a>
+            <a href="mailto:treshabhalavat2006@gmail.com" aria-label="Email Tresha" title="Email"
+              ><svg class="icon"><use href="#email" /></svg
+            ></a>
+          </div>
+          <a href="#projects" class="scroll"
+            ><svg class="icon"><use href="#scroll" /></svg>Scroll to explore</a
+          >
+          <button id="sound" aria-pressed="false" title="Toggle lo-fi music">
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+            ><span class="sound-label">Sound off</span>
+          </button>
         </div>
       </section>
       <section id="projects" class="wrap block">
@@ -267,8 +308,9 @@
         </div>
         <div>
           <p class="bio">
-            I study computer engineering at PDEU in Gandhinagar. I like working across the stack, from
-            training an intent classifier to designing the interface where someone uses it.
+            My first internship was all about saving time with Python scripts. These days, I spend my time
+            between classes at PDEU building web apps, training models and testing how they perform in the
+            real world.
           </p>
           <p class="bio">
             I’ve helped organise cybersecurity workshops with ACM PDEU and promoted university events with
@@ -290,17 +332,22 @@
           </div>
         </div>
       </section>
-      <section id="contact" class="wrap block">
-        <h2><span>05</span>Get in touch</h2>
-        <p>Open to internships, engineering roles and collaborations.</p>
-        <a class="contact-email" href="mailto:treshabhalavat2006@gmail.com"
-          >treshabhalavat2006@gmail.com <svg class="icon"><use href="#arrow" /></svg
-        ></a>
-        <div class="contact-links">
-          <a href="https://github.com/Tresha14">GitHub</a
-          ><a href="https://www.linkedin.com/in/tresha-bhalavat/">LinkedIn</a
-          ><a href="tel:+919484970530">Call me</a
-          ><a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf">Resume</a>
+      <section id="contact">
+        <img class="night" src="art/night.webp" width="1983" height="793" alt="" loading="lazy" />
+        <div class="wrap block">
+          <h2>
+            Let’s build something<svg class="icon" aria-hidden="true"><use href="#love" /></svg>
+          </h2>
+          <p>Open to internships, engineering roles and collaborations.</p>
+          <a class="contact-email" href="mailto:treshabhalavat2006@gmail.com"
+            >treshabhalavat2006@gmail.com <svg class="icon"><use href="#arrow" /></svg
+          ></a>
+          <div class="contact-links">
+            <a href="https://github.com/Tresha14">GitHub</a
+            ><a href="https://www.linkedin.com/in/tresha-bhalavat/">LinkedIn</a
+            ><a href="tel:+919484970530">Call me</a
+            ><a href="cv.pdf" download="Tresha_Bhalavat_Resume.pdf">Resume</a>
+          </div>
         </div>
       </section>
     </main>
