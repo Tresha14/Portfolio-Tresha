@@ -267,7 +267,21 @@ h1 span {
   font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.55;
   letter-spacing: -0.012em;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+.hook {
+  display: block;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.hook span,
+.hook em {
+  white-space: nowrap;
+}
+.hook em {
+  color: var(--lime);
+  font-style: normal;
+  font-weight: 550;
 }
 strong {
   font-weight: 550;
@@ -1091,9 +1105,6 @@ footer {
     font-size: clamp(59px, 16.5vw, 90px);
     margin-top: 20px;
     margin-bottom: 20px;
-  }
-  .summary {
-    text-wrap: pretty;
   }
   .actions {
     margin-top: 24px;
