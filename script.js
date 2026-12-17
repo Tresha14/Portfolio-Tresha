@@ -5,7 +5,7 @@ const projects = [
     category: 'ai',
     art: 'interview',
     summary:
-      'An interview copilot that combines live transcripts, speech and video to suggest follow-up questions.',
+      'An interview assistant that transcribes conversations and suggests follow-up questions in real time.',
     detail:
       'I co-developed InterLens with Aryan Gupta. We trained 11 PyTorch models. When the transcript fell behind during calls, we moved Whisper to the GPU. Replaying one recorded interview, we measured a drop in median delay from 169.7 seconds to 1.5 seconds. Interviewers review feedback before sharing it. Scores trained on synthetic examples still need validation against human ratings.',
     tech: ['PyTorch', 'FastAPI', 'Next.js', 'LiveKit'],
@@ -16,7 +16,7 @@ const projects = [
     title: 'NexusAI',
     category: 'ai',
     art: 'nexus',
-    summary: 'A chat assistant that routes requests to Gmail or Gemini using a custom intent classifier.',
+    summary: 'A chat assistant that understands email requests and connects to Gmail to carry them out.',
     detail:
       'I trained an intent classifier with TF-IDF and logistic regression to route requests. A Node.js service connects to Gmail through OAuth, sends progress updates over Socket.IO and passes the results to Gemini for a conversational reply.',
     tech: ['React', 'Node.js', 'scikit-learn', 'Gemini'],
@@ -26,11 +26,11 @@ const projects = [
     title: 'NetSecure',
     category: 'security',
     art: 'shield',
-    summary:
-      'A security dashboard that runs assessments in the background and turns findings into shareable reports.',
+    summary: 'A dashboard for reviewing network activity, tracking security risks and sharing reports.',
     detail:
       'During my cybersecurity internship at Uptricks, I built a workspace for organising assessments by project. Teams can review findings, track background jobs and export reports as PDF or HTML. Celery and Redis handle long-running tasks while the dashboard stays responsive.',
-    tech: ['FastAPI', 'React', 'PostgreSQL', 'Docker'],
+    tech: ['Python', 'FastAPI', 'React', 'PostgreSQL'],
+    tools: ['Docker', 'Celery', 'Redis', 'Nmap', 'Scapy', 'NVD'],
     repo: 'Netsecure',
   },
   {
@@ -105,7 +105,7 @@ const projects = [
     summary:
       'A web security assessment project that groups findings by severity and creates readable HTML reports.',
     detail:
-      'My Automated Web Vulnerability Scanner & Exploit Generator project focuses on documenting web application risks. It presents findings in terminal and HTML reports so developers can prioritise fixes.',
+      'I built a reporting tool that explains web application risks and organises the results by severity so developers can prioritise fixes.',
     tech: ['Python', 'Requests', 'BeautifulSoup'],
   },
   {
@@ -124,7 +124,14 @@ function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
 }
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
+menu.onclick = () => {
+  const open = !nav.classList.contains('open');
+  toggleMenu(open);
+  if (open) nav.querySelector('a').focus({ preventScroll: true });
+};
+document.addEventListener('focusin', (e) => {
+  if (!nav.contains(e.target) && e.target !== menu) toggleMenu(false);
+});
 document.addEventListener('click', (event) => {
   if (!menu.contains(event.target)) toggleMenu(false);
 });
@@ -134,12 +141,9 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
-document.querySelector('#mute').onclick = () => document.querySelector('#sound').click();
-const header = document.querySelector('header');
 const sections = Array.from(nav.querySelectorAll('a'), (a) => [a, document.querySelector(a.hash)]);
 function setActive() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-  header.classList.toggle('scrolled', scrollY > 28);
   const active = bottom
     ? sections.at(-1)
     : sections.filter(([, el]) => el.getBoundingClientRect().top <= 135).at(-1);
@@ -163,7 +167,7 @@ const arrow = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 
 function art(project) {
   if (!project.art) return '';
-  return `<span class="visual ${project.art}" aria-hidden="true"><img src="art/projects.webp" alt="" width="1024" height="1536" loading="lazy"></span>`;
+  return `<span class="visual" aria-hidden="true"><img src="art/${project.art}.svg" alt="" width="640" height="320" loading="lazy"></span>`;
 }
 function tags(project) {
   return `<span class="tags">${project.tech.map((t) => `<span>${t}</span>`).join('')}</span>`;
@@ -180,7 +184,7 @@ function openProject(project) {
       <h2 id="detail-title">${project.title}</h2>
       <p class="detail-text">${project.summary}</p>
       <p class="detail-text">${project.detail}</p>
-      ${tags(project)}
+      ${tags({ ...project, tech: [...project.tech, ...(project.tools || [])] })}
       ${
         links.length
           ? `<div class="detail-links">${links
@@ -246,7 +250,16 @@ function filterArchive() {
   let count = 0;
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   projects.forEach((project, i) => {
-    const content = [project.title, project.summary, project.detail, ...project.tech].join(' ').toLowerCase();
+    const content = [
+      project.title,
+      project.summary,
+      project.detail,
+      project.category === 'security' ? 'cybersecurity' : project.category,
+      ...project.tech,
+      ...(project.tools || []),
+    ]
+      .join(' ')
+      .toLowerCase();
     const match =
       (category === 'all' || category === project.category) && terms.every((t) => content.includes(t));
     rows[i].hidden = !match;
@@ -256,12 +269,13 @@ function filterArchive() {
     ? `Showing ${count} of ${projects.length} projects`
     : 'No matches. Try another keyword or category.';
 }
+function selectCategory(next) {
+  category = next;
+  filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filter === category)));
+  filterArchive();
+}
 filters.forEach((button) => {
-  button.onclick = () => {
-    category = button.dataset.filter;
-    filters.forEach((f) => f.setAttribute('aria-pressed', String(f === button)));
-    filterArchive();
-  };
+  button.onclick = () => selectCategory(button.dataset.filter);
 });
 search.oninput = filterArchive;
 
@@ -275,49 +289,22 @@ function showArchive(open) {
   document.querySelector('#projects h2').innerHTML =
     '<span>01</span>' + (open ? 'Project archive' : 'Selected work');
   if (open) {
-    filterArchive();
-    search.focus({ preventScroll: true });
+    document.querySelector('[data-filter][aria-pressed=true]').focus({ preventScroll: true });
     document.querySelector('#projects').scrollIntoView({ block: 'start' });
   }
 }
-more.onclick = () => showArchive(archive.hidden);
+more.onclick = () => {
+  if (archive.hidden) {
+    search.value = '';
+    selectCategory('all');
+  }
+  showArchive(archive.hidden);
+};
 showArchive(false);
 
-// Keep the example in the intro connected to its full project write-up.
-for (const button of document.querySelectorAll('[data-project]')) {
-  const example = projects.find((p) => p.title === button.dataset.project);
-  button.addEventListener('click', () => openProject(example));
-}
-
-// The sky sparkles are positioned independently of the text and leave the illustration still.
-const sky = document.querySelector('.sky');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-for (let i = 0; i < 44; ++i) {
-  const star = document.createElement('i');
-  star.style.left = ((i * 38.2 + 5) % 100) + '%';
-  star.style.top = ((i * i * 7.1 + 10) % 41) + '%';
-  star.style.animationDelay = -((i * 1.35) % 4.5) + 's';
-  sky.append(star);
-}
-const cat = document.querySelector('.cat');
-cat.addEventListener('click', () => {
-  const heart = cat.querySelector('svg');
-  if (motion.matches) {
-    cat.classList.toggle('loved');
-    return;
-  }
-  for (let i = 0; i < 5; i++) {
-    const pop = heart.cloneNode(true);
-    cat.append(pop);
-    const x = (i - 2) * 15;
-    const anim = pop.animate(
-      [
-        { transform: 'translate(0, 0) scale(.35)', opacity: 0 },
-        { opacity: 1, offset: 0.2 },
-        { transform: `translate(${x}px, ${-70 + Math.abs(x)}px) scale(1.25)`, opacity: 0 },
-      ],
-      { duration: 1000, delay: i * 72, easing: 'ease-out' },
-    );
-    anim.onfinish = () => pop.remove();
-  }
-});
+document.querySelector('#security-work').onclick = () => {
+  search.value = '';
+  selectCategory('security');
+  showArchive(true);
+  if (location.hash !== '#projects') history.pushState(null, '', '#projects');
+};
