@@ -871,11 +871,22 @@ dd {
   gap: 24px;
   margin-top: 36px;
 }
-.identity img {
+.portrait {
+  position: relative;
+  flex: none;
+  width: 119px;
+  aspect-ratio: 7 / 9;
+  overflow: hidden;
   border-radius: 8px;
-  object-fit: cover;
   box-shadow: 5px 5px 0 #8968be;
-  object-position: 50% 20%;
+}
+.portrait img {
+  /* Frame the 196 × 252 region starting at (222, 130) in the original photo. */
+  position: absolute;
+  width: 377%;
+  height: auto;
+  left: -113.3%;
+  top: -51.6%;
 }
 .identity .text-link {
   color: var(--lavender);
@@ -972,9 +983,8 @@ footer {
   .identity {
     gap: 16px;
   }
-  .identity img {
+  .portrait {
     width: 96px;
-    height: 118px;
   }
 }
 @media (max-width: 850px) {
@@ -1186,10 +1196,8 @@ footer {
     margin-top: 20px;
     gap: 22px;
   }
-  .identity img {
-    width: min(29vw, 120px);
-    height: auto;
-    aspect-ratio: 5/6;
+  .portrait {
+    width: min(29vw, 119px);
   }
   .detail {
     padding: 24px;
