@@ -17,6 +17,7 @@
   --white: #f4f5f5;
   --text: #acb0b7;
   --lime: #c1fc68;
+  --lavender: #ccacff;
   --mono: Plex, monospace;
   color-scheme: dark;
 }
@@ -683,7 +684,6 @@ body:has(dialog[open]) {
 .split .text-link {
   margin-top: 20px;
 }
-.jobs article + article,
 .education article {
   border-top: 1px solid var(--line);
   padding-top: 25px;
@@ -695,9 +695,108 @@ dt {
   font-weight: 550;
   letter-spacing: -0.035em;
 }
+/* The markers share a baseline with the first line of each role. */
+.jobs {
+  --inset: 36px;
+  --marker: 11px;
+  position: relative;
+  padding-left: var(--inset);
+}
+.jobs::before,
+.jobs::after {
+  content: '';
+  position: absolute;
+  inset: 12px auto 0 5px;
+  width: 2px;
+  background: #c7adff20;
+  pointer-events: none;
+}
+.jobs::after {
+  background: linear-gradient(var(--lavender), #9974d4 70%, transparent);
+  clip-path: inset(0 0 calc(100% * (1 - var(--progress, 1))) 0);
+}
+.jobs article {
+  position: relative;
+  z-index: 1;
+}
+.jobs article:not(:last-child) {
+  padding-bottom: 30px;
+}
+.jobs article:not(:last-child) p {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.jobs article::before {
+  content: '';
+  position: absolute;
+  left: calc(6px - var(--inset));
+  top: 12px;
+  translate: -50% -50%;
+  width: var(--marker);
+  height: var(--marker);
+  background: var(--lavender);
+  box-shadow:
+    0 0 0 5px #282035,
+    0 0 18px #ad84ff55;
+}
+.jobs small {
+  display: block;
+  line-height: 24px;
+}
+.jobs h3 {
+  margin-top: 2px;
+}
 .jobs strong {
-  color: var(--lime);
+  color: var(--lavender);
   font-size: 15px;
+}
+@media (min-width: 741px) {
+  #experience > div:first-child {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .jobs.tracking::after {
+    transition: clip-path 0.24s ease-out;
+  }
+  .tracking article:not(.reached) > * {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .tracking article:not(.reached)::before {
+    transform: scale(0.58);
+    background: #554666;
+    box-shadow: 0 0 0 5px #191623;
+  }
+  .tracking .reached > * {
+    animation: role-in 0.48s cubic-bezier(0.2, 0.7, 0.26, 1) var(--delay) backwards;
+  }
+  .tracking .reached::before {
+    animation: marker-in 0.45s ease-out var(--delay) backwards;
+  }
+}
+@keyframes role-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes marker-in {
+  from {
+    transform: scale(0.58);
+    background: #554666;
+  }
+  45% {
+    transform: scale(1.35);
+    box-shadow:
+      0 0 0 7px #3a2c55,
+      0 0 22px #c4a3ff88;
+  }
+  to {
+    transform: scale(1);
+  }
 }
 .jobs p,
 .bio + .bio {
@@ -761,10 +860,11 @@ dd {
 .identity img {
   border-radius: 8px;
   object-fit: cover;
-  filter: grayscale(1);
+  box-shadow: 5px 5px 0 #8968be;
   object-position: 50% 20%;
 }
 .identity .text-link {
+  color: var(--lavender);
   margin-top: 12px;
 }
 .education {
@@ -1064,8 +1164,21 @@ footer {
   .contact-links {
     gap: 16px;
   }
+  .jobs {
+    --inset: 28px;
+    --marker: 10px;
+  }
+  .jobs h3 {
+    font-size: clamp(21px, 5.6vw, 24px);
+  }
   .identity {
     margin-top: 20px;
+    gap: 22px;
+  }
+  .identity img {
+    width: min(29vw, 120px);
+    height: auto;
+    aspect-ratio: 5/6;
   }
   .detail {
     padding: 24px;

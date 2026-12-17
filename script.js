@@ -308,3 +308,49 @@ document.querySelector('#security-work').onclick = () => {
   showArchive(true);
   if (location.hash !== '#projects') history.pushState(null, '', '#projects');
 };
+
+// Reveal each role once. Without JS or with reduced motion, the entire timeline is readable.
+const timeline = document.querySelector('.jobs');
+const roles = [...timeline.querySelectorAll('article')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let progress = 0;
+function updateTimeline() {
+  const { top, height } = timeline.getBoundingClientRect();
+  const edge = window.innerHeight * 0.87;
+  const lineTop = top + 12;
+  const fraction = Math.min(1, (edge - lineTop) / (height - 12));
+  if (fraction <= progress) return;
+
+  progress = fraction;
+  timeline.style.setProperty('--progress', progress);
+  let stagger = 0;
+  for (const role of roles) {
+    if (role.classList.contains('reached')) continue;
+    if (role.getBoundingClientRect().top + 12 > edge) break;
+    role.style.setProperty('--delay', stagger + 'ms');
+    role.classList.add('reached');
+    stagger += 125;
+  }
+  if (progress === 1) stopTracking();
+}
+
+function stopTracking() {
+  window.removeEventListener('scroll', updateTimeline);
+  window.removeEventListener('resize', updateTimeline);
+}
+function startTracking() {
+  stopTracking();
+  if (reducedMotion.matches) {
+    timeline.classList.remove('tracking');
+    timeline.style.removeProperty('--progress');
+    return;
+  }
+  progress = 0;
+  timeline.classList.add('tracking');
+  timeline.style.setProperty('--progress', 0);
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('resize', updateTimeline);
+  updateTimeline();
+}
+reducedMotion.addEventListener('change', startTracking);
+startTracking();
